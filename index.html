@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;hyphens:auto}
 h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em}
@@ -85,8 +85,15 @@ section{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
 .demo:last-child{margin-bottom:0}
 .demo.flip{grid-template-columns:1fr 1.25fr}
 .demo.flip figure{order:2}
-.demo figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(10px,1.5vw,18px);overflow:hidden}
-.demo figure img{border-radius:14px;width:100%}
+.demo figure{margin:0}
+.demo figure img{border-radius:20px;width:100%}
+.demo figcaption{display:none}
+@media (max-width:640px){
+  .demo figure{margin:0 calc(-1*var(--gut));padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .demo figure::-webkit-scrollbar{display:none}
+  .demo figure img{width:auto;max-width:none;height:440px;border-radius:16px}
+  .demo figcaption{display:block;color:var(--muted);font-size:14px;margin-top:10px}
+}
 .demo h3{margin-bottom:14px}
 .demo p{color:var(--muted)}
 .demo ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
@@ -178,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
       </div>
 
       <article class="demo">
-        <figure><img src="img/barber-miniapp.webp" width="1600" height="855" loading="lazy" alt="Мини-приложение записи в барбершоп: услуги, мастера, выбор времени и билет"></figure>
+        <figure><img src="img/barber-miniapp.webp" width="1600" height="855" loading="lazy" alt="Мини-приложение записи в барбершоп: услуги, мастера, выбор времени и билет"><figcaption>Листайте вбок →</figcaption></figure>
         <div>
           <h3>Запись в барбершоп с мини-приложением</h3>
           <p>Клиент записывается за минуту, салон получает заявку, бот сам напоминает о визите.</p>
@@ -194,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
       </article>
 
       <article class="demo flip">
-        <figure><img src="img/shop-miniapp.webp" width="1600" height="855" loading="lazy" alt="Мини-приложение магазина кофе: каталог, карточка товара, корзина и статус заказа"></figure>
+        <figure><img src="img/shop-miniapp.webp" width="1600" height="855" loading="lazy" alt="Мини-приложение магазина кофе: каталог, карточка товара, корзина и статус заказа"><figcaption>Листайте вбок →</figcaption></figure>
         <div>
           <h3>Магазин внутри Telegram</h3>
           <p>Каталог, корзина и оформление без сайта и сторонних касс.</p>
@@ -209,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
       </article>
 
       <article class="demo">
-        <figure><img src="img/ai-chat.webp" width="1600" height="629" loading="lazy" alt="ИИ-консультант: ответ по базе знаний, расчёт стоимости и карточка заявки для менеджера"></figure>
+        <figure><img src="img/ai-chat.webp" width="1600" height="628" loading="lazy" alt="ИИ-консультант: ответ по базе знаний, расчёт стоимости и карточка заявки для менеджера"><figcaption>Листайте вбок →</figcaption></figure>
         <div>
           <h3>ИИ-консультант, который не врёт</h3>
           <p>Отвечает клиентам 24/7 строго по базе знаний компании и отдаёт менеджеру готовую заявку.</p>
